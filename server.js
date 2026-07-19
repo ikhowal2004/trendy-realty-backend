@@ -4,6 +4,7 @@ const dotenv = require("dotenv");
 
 const connectDB = require("./config/db");
 const propertyRoutes = require("./routes/PropertyRoutes");
+const projectRoutes = require("./routes/projectRoutes");
 const visitRoutes = require("./routes/visitRoutes");
 dotenv.config();
 
@@ -15,6 +16,7 @@ app.use(cors());
 app.use(express.json());
 app.use("/api/visit", visitRoutes);
 app.use("/api/properties", propertyRoutes);
+app.use("/api/projects", projectRoutes);
 
 app.get("/", (req, res) => {
   res.send("Trendy Realty API Running");
